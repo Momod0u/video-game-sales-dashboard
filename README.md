@@ -1,6 +1,6 @@
 # Dashboard des ventes de jeux vidéo (D3.js)
 
-**Démo en ligne : https://momod0u.github.io/Examen_d3.js_eux_videos/**
+**Démo en ligne : https://momod0u.github.io/video-game-sales-dashboard/***
 
 Tableau de bord interactif sur les 100 jeux vidéo les plus vendus, regroupés par plateforme. Les ventes sont en millions d'exemplaires.
 
