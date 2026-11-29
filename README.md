@@ -1,5 +1,7 @@
 # Dashboard des ventes de jeux vidéo (D3.js)
 
+**Démo en ligne : https://momod0u.github.io/Examen_d3.js_eux_videos/**
+
 Tableau de bord interactif sur les 100 jeux vidéo les plus vendus, regroupés par plateforme. Les ventes sont en millions d'exemplaires.
 
 Projet de visualisation de données réalisé en HTML, CSS et JavaScript avec D3.js, sans framework. Il est parti d'un exercice d'examen, que j'ai ensuite repris pour en faire un vrai projet.
