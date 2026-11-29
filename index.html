@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ventes de jeux vidéo – Dashboard D3.js</title>
+  <meta name="description" content="Dashboard interactif des 100 jeux vidéo les plus vendus, par plateforme, réalisé avec D3.js.">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+
+  <header class="page-header">
+    <h1>Les jeux vidéo les plus vendus</h1>
+    <p class="subtitle">Top 100 des jeux, par plateforme. Ventes en millions d'exemplaires.</p>
+  </header>
+
+  <main>
+
+    <!-- Filtres -->
+    <section class="controls" aria-label="Filtres">
+      <label class="field">
+        <span>Plateforme</span>
+        <select id="platform-select"></select>
+      </label>
+      <label class="field">
+        <span>Rechercher un jeu</span>
+        <input id="search" type="search" placeholder="Ex : Mario" autocomplete="off">
+      </label>
+      <button id="reset" class="btn" type="button">Réinitialiser</button>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <p id="error" class="error" hidden></p>
+
+    <!-- Indicateurs -->
+    <section class="kpis" aria-label="Indicateurs">
+      <div class="kpi"><span class="kpi-label">Jeux</span><strong id="kpi-games">–</strong></div>
+      <div class="kpi"><span class="kpi-label">Plateformes</span><strong id="kpi-platforms">–</strong></div>
+      <div class="kpi"><span class="kpi-label">Exemplaires vendus</span><strong id="kpi-total">–</strong></div>
+      <div class="kpi"><span class="kpi-label">Meilleure vente</span><strong id="kpi-best">–</strong><small id="kpi-best-detail"></small></div>
+    </section>
+
+    <!-- Graphiques -->
+    <div class="grid">
+
+      <section class="card" aria-labelledby="t-bar">
+        <h2 id="t-bar">Ventes par plateforme</h2>
+        <p class="hint">Cliquer sur une barre pour filtrer.</p>
+        <svg id="bar" role="img" aria-label="Diagramme en barres des ventes par plateforme"></svg>
+      </section>
+
+      <section class="card" aria-labelledby="t-donut">
+        <h2 id="t-donut">Répartition des ventes</h2>
+        <p class="hint">Les plateformes les moins vendues sont regroupées.</p>
+        <svg id="donut" role="img" aria-label="Diagramme en anneau de la répartition des ventes"></svg>
+        <ul id="legend" class="legend"></ul>
+      </section>
+
+      <section class="card wide" aria-labelledby="t-tree">
+        <h2 id="t-tree">Chaque jeu, selon son nombre d'exemplaires vendus</h2>
+        <p class="hint">La surface d'un rectangle est proportionnelle aux ventes. La couleur indique la plateforme.</p>
+        <svg id="treemap" role="img" aria-label="Treemap des jeux, regroupés par plateforme"></svg>
+      </section>
+
+      <section class="card wide" aria-labelledby="t-table">
+        <h2 id="t-table">Classement des jeux</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th scope="col">#</th><th scope="col">Jeu</th><th scope="col">Plateforme</th><th scope="col" class="num">Exemplaires (M)</th></tr>
+            </thead>
+            <tbody id="table-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="page-footer">
+    <p>Données : <a href="https://cdn.freecodecamp.org/testable-projects-fcc/data/tree_map/video-game-sales-data.json">freeCodeCamp, Video Game Sales Data</a>. Réalisé avec <a href="https://d3js.org/">D3.js</a>.</p>
+  </footer>
+
+  <div id="tooltip" class="tooltip" role="tooltip" hidden></div>
+
+</body>
+</html>
